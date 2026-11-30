@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>La vida no se jubila, cuando los años no traen descanso: 54,4 % de informalidad y 76,5 % sin pensión</title>
+
+<!-- Tipografías editoriales elegantes: Playfair Display (titulares/citas), Lora (cuerpo) y Plus Jakarta Sans (UI, datos y gráficos) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Chart.js + plugin de etiquetas de datos -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+
+<style>
+  :root {
+    /* Paleta editorial suave & pastel sofisticado */
+    --bg-crema: #fbf9f6;
+    --bg-papel: #f4efe8;
+    --bg-tarjeta: #ffffff;
+    --tinta: #262322;
+    --tinta-suave: #5f5a57;
+    --borde: #e7dfd5;
+
+    /* Colores pastel de acento editorial */
+    --terracota-pastel: #e08a7e;
+    --terracota-profundo: #c4685b;
+    --terracota-claro: #f9ebe8;
+    --salvia-pastel: #8ab0a2;
+    --lavanda-pastel: #a99ec9;
+    --arena-pastel: #dfb98a;
+    --cielo-pastel: #8cb2cf;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    color: var(--tinta);
+    background-color: var(--bg-crema);
+    font-family: "Lora", Georgia, serif;
+    font-size: 18.5px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Barra decorativa superior */
+  .top-ribbon {
+    height: 5px;
+    background: linear-gradient(90deg, var(--terracota-pastel), var(--arena-pastel), var(--salvia-pastel), var(--lavanda-pastel));
+  }
+
+  /* Encabezado editorial */
+  header {
+    background: linear-gradient(180deg, var(--bg-papel) 0%, var(--bg-crema) 100%);
+    border-bottom: 1px solid var(--borde);
+    padding: 56px 20px 44px;
+  }
+
+  .contenedor {
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  .seccion {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--terracota-claro);
+    color: var(--terracota-profundo);
+    border: 1px solid #eed2cd;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font: 600 12px "Plus Jakarta Sans", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .seccion::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--terracota-profundo);
+  }
+
+  h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 42px;
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+    color: #1c1918;
+    margin: 20px 0 18px;
+  }
+
+  .bajada {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--tinta-suave);
+    margin: 0 0 24px;
+  }
+
+  .firma {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--borde);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+    color: var(--tinta-suave);
+  }
+
+  .avatar-iniciales {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--terracota-pastel), var(--arena-pastel));
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  article {
+    padding: 36px 20px 56px;
+  }
+
+  /* Letra capitular elegante en el primer párrafo */
+  article > p:first-of-type::first-letter {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 3.5em;
+    font-weight: 700;
+    float: left;
+    line-height: 0.85;
+    padding-right: 12px;
+    padding-top: 4px;
+    color: var(--terracota-profundo);
+  }
+
+  h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.25;
+    color: #1f1c1b;
+    margin: 2.1em 0 0.7em;
+    position: relative;
+    padding-bottom: 10px;
+  }
+
+  h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 54px;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--terracota-pastel), var(--arena-pastel));
+  }
+
+  /* Tarjetas de cifras destacadas */
+  .cifras {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 34px 0;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+
+  .cifra-card {
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 20px 18px;
+    box-shadow: 0 8px 24px rgba(38, 35, 34, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cifra-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(38, 35, 34, 0.08);
+  }
+
+  .cifra-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+  }
+
+  .cifra-card.c1::before { background: var(--terracota-pastel); }
+  .cifra-card.c2::before { background: var(--lavanda-pastel); }
+  .cifra-card.c3::before { background: var(--salvia-pastel); }
+
+  .cifra-card b {
+    display: block;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 31px;
+    font-weight: 700;
+    color: var(--tinta);
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+
+  .cifra-card span {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--tinta-suave);
+  }
+
+  /* Contenedor editorial de gráficos dinámicos */
+  .viz-card {
+    margin: 36px 0;
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    padding: 26px 26px 20px;
+    box-shadow: 0 12px 32px rgba(38, 35, 34, 0.05);
+  }
+
+  .viz-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .viz-kicker {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--terracota-profundo);
+    margin-bottom: 4px;
+  }
+
+  .viz-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--tinta);
+    margin: 0;
+  }
+
+  .viz-subtitle {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13.5px;
+    color: var(--tinta-suave);
+    margin: 4px 0 0;
+  }
+
+  /* Botones de filtro interactivo dentro de los gráficos */
+  .viz-tabs {
+    display: inline-flex;
+    background: var(--bg-papel);
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--borde);
+    gap: 4px;
+  }
+
+  .viz-tab {
+    border: none;
+    background: transparent;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--tinta-suave);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .viz-tab:hover {
+    color: var(--tinta);
+  }
+
+  .viz-tab.active {
+    background: #ffffff;
+    color: var(--terracota-profundo);
+    box-shadow: 0 2px 8px rgba(38, 35, 34, 0.08);
+  }
+
+  .canvas-wrapper {
+    position: relative;
+    height: 330px;
+    width: 100%;
+  }
+
+  .viz-insight {
+    margin-top: 16px;
+    padding: 11px 15px;
+    background: var(--bg-crema);
+    border-left: 3px solid var(--salvia-pastel);
+    border-radius: 0 10px 10px 0;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13.5px;
+    color: var(--tinta);
+  }
+
+  .viz-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--borde);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12px;
+    color: var(--tinta-suave);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+
+  /* Marcos fotográficos editoriales en tonos pastel */
+  .foto-editorial {
+    margin: 30px 0;
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    padding: 12px 12px 16px;
+    box-shadow: 0 10px 28px rgba(38, 35, 34, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .foto-editorial:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(38, 35, 34, 0.08);
+  }
+
+  .foto-editorial img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    margin: 0 auto;
+    background-color: var(--bg-crema);
+    border-radius: 12px;
+    border: 1px solid #efe9e0;
+  }
+
+  .foto-editorial figcaption {
+    margin-top: 11px;
+    padding: 0 6px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--tinta-suave);
+  }
+
+  .foto-editorial figcaption strong {
+    color: var(--terracota-profundo);
+    font-weight: 700;
+  }
+
+  /* Cita destacada */
+  blockquote {
+    margin: 2.3em 0;
+    padding: 26px 28px;
+    background: linear-gradient(135deg, var(--terracota-claro) 0%, #fcf7f2 100%);
+    border-left: 4px solid var(--terracota-pastel);
+    border-radius: 0 18px 18px 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 23px;
+    font-style: italic;
+    line-height: 1.48;
+    color: #2c2524;
+  }
+
+  blockquote cite {
+    display: block;
+    margin-top: 12px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-style: normal;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--terracota-profundo);
+  }
+
+  /* Caja de metodología */
+  .metodo {
+    background: var(--bg-papel);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    padding: 22px 26px;
+    margin-top: 2.8em;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .metodo h2 {
+    margin-top: 0;
+    font-size: 22px;
+  }
+
+  a {
+    color: var(--terracota-profundo);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  footer {
+    padding: 24px 20px 36px;
+    border-top: 1px solid var(--borde);
+    color: var(--tinta-suave);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13.5px;
+    text-align: center;
+  }
+
+  @media (max-width: 620px) {
+    body { font-size: 17.5px; }
+    h1 { font-size: 31px; }
+    h2 { font-size: 24px; }
+    .cifras { grid-template-columns: 1fr; }
+    .viz-card { padding: 18px 16px; }
+    .canvas-wrapper { height: 290px; }
+  }
+</style>
+</head>
+
+<body>
+<div class="top-ribbon"></div>
+
+<!-- ============ ENCABEZADO ============ -->
+<header>
+  <div class="contenedor">
+    <span class="seccion">Mercado Laboral · Vejez</span>
+    <h1>La vida no se jubila, cuando los años no traen descanso: 54,4 % de informalidad y 76,5 % sin pensión</h1>
+    <p class="bajada">En Barranquilla y su área metropolitana, donde la informalidad alcanzó el 54,4 % entre julio y septiembre de 2025 y el 76,5 % de quienes estaban en edad de retiro en 2020 no tenía pensión, cuatro historias muestran qué ocurrió antes de llegar a trabajar en la calle.</p>
+
+  <figure class="foto-editorial">
+    <img src="foto-1.jpg" alt="Luís Enrique González empujando su carrito rojo con termos en Barranquilla">
+    <figcaption><strong>Luís Enrique González (73 años)</strong> comienza su jornada en la calle con su carrito y termos, tras años de trabajo y con su pensión en trámite. Foto: cortesía del reportaje.</figcaption>
+  </figure>
+    <div class="firma">
+      <div class="avatar-iniciales">MJ</div>
+      <div>
+        Por <strong>María José Paternina Silva</strong><br>
+        Barranquilla · 27 de noviembre de 2026
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CUERPO DE LA NOTA ============ -->
+<article class="contenedor">
+
+  <p>A las 4:30 de la mañana, cuando la brisa aún acaricia la carrera 43 con calle 45 y las puertas metálicas del Centro de Barranquilla siguen dormidas, Luís Enrique González ya tiene listo su carrito con termos de tinto. A pocos kilómetros, en los pasillos del mercado y en las calles del Centro, otras manos mayores se preparan para el mismo pulso diario: acomodan botellas y bebidas frías, ordenan dulces y accesorios o sacan pinzas y destornilladores de precisión. En Barranquilla y su área metropolitana, la vejez rara vez llega con el descanso prometido; muchas veces llega con un puesto en la calle y la urgencia de hacer rendir el día.</p>
+
+  <p>La fotografía estadística de la ciudad explica por qué ese rebusque cotidiano se vuelve tan frecuente. Entre julio y septiembre de 2025, la tasa de informalidad laboral en Barranquilla y su área metropolitana alcanzó el 54,4 %, apenas 0,6 puntos porcentuales por debajo del 55,0 % del total nacional, mientras que el desempleo trepó al 9,6 % —1,1 puntos por encima del 8,5 % nacional— y la ocupación se ubicó en el 58,2 % frente al 58,7 % del país.</p>
+
+  <figure class="foto-editorial">
+    <img src="foto-2.jpg" alt="Luís Enrique González detrás de los termos en su puesto de trabajo en Barranquilla">
+    <figcaption>Entre termos y jornadas extensas en Barranquilla, el rebusque diario sostiene el ingreso cotidiano frente a las cifras de informalidad local. Foto: cortesía del reportaje.</figcaption>
+  </figure>
+
+  <p>Con 933.000 ocupados promedio entre enero y septiembre de 2025 y 100.000 personas desocupadas, el mercado laboral local muestra un movimiento constante que no siempre ofrece estabilidad. Solo en ese trimestre de 2025 se crearon 40.800 puestos de trabajo, pero también se destruyeron 18.500: un saldo bruto de +22.300 plazas (en sintonía con la variación interanual de +22.000 ocupados o +2,4 %) que deja al descubierto una alta rotación donde entrar y salir del empleo es la regla. En la medición de abril a junio de 2026, la informalidad metropolitana se situó en el 49,5 %, todavía 7,6 puntos porcentuales por encima del promedio de las 23 ciudades y áreas metropolitanas (41,9 %).</p>
+
+  <!-- CIFRAS DESTACADAS -->
+  <div class="cifras">
+    <div class="cifra-card c1">
+      <b>54,4 %</b>
+      <span>Tasa de informalidad laboral en Barranquilla A.M. (julio–septiembre de 2025)</span>
+    </div>
+    <div class="cifra-card c2">
+      <b>76,5 %</b>
+      <span>Personas en edad de retiro en Barranquilla A.M. sin pensión (DANE, 2020)</span>
+    </div>
+    <div class="cifra-card c3">
+      <b>37,8 % → 33,0 %</b>
+      <span>Caída de la participación laboral de adultos mayores (2019 a 2020)</span>
+    </div>
+  </div>
+
+  <!-- HALLAZGO 1 -->
+  <h2>Cuando el empleo formal no alcanza para el retiro</h2>
+  <p>Las historias de vida muestran que llegar a la calle en la adultez mayor no responde a un único molde, sino a trayectorias interrumpidas, cambios de rumbo o pensiones que no llegan.</p>
+
+  <p>Luís Alfredo Quiñonez, de 71 años, nacido en Montería, lleva 35 años frente a su puesto en el mercado de Barranquilla, rodeado de maquinaria e implementos. Empezó arreglando relojes —aprendiendo de manera empírica a resolver las cuatro fallas más habituales: circuito, bobina, limpieza o pilas— y con el tiempo sumó la reparación de celulares para sostenerse. Su pasado incluye 14 años trabajando como agente técnico en el Ministerio de Salud en la década de los ochenta, un tiempo de servicio cuya pensión permanece en pausa mientras él sigue resolviendo el día a día con sus herramientas.</p>
+
+  <p>A sus 73 años, nacido en la Sierra Nevada del Magdalena, Luís Enrique González vende tintos desde hace 11 años en la esquina de un banco, en la carrera 43 con calle 45, arrancando a las 4:30 de la mañana hasta que el cuerpo aguante. Antes de esa esquina, su vida estuvo atravesada por el conflicto armado colombiano —fue militar y estuvo preso— y por casi 20 años de trabajo en el Banco de Bogotá en Fundación, Magdalena, primero conduciendo carro de valores y luego en labores administrativas. Hoy, con la pensión aún en trámite, sobrevive del rebusque diario justo al lado de una entidad bancaria.</p>
+
+  <!-- GRÁFICO 1 INTERACTIVO -->
+  <figure class="viz-card" id="card-g1">
+    <div class="viz-header">
+      <div>
+        <div class="viz-kicker">Visualización 01 · Comparativo territorial</div>
+        <h3 class="viz-title">Informalidad laboral: Barranquilla A.M. frente al país</h3>
+        <p class="viz-subtitle">Porcentaje de ocupados en la informalidad según sexo (julio–septiembre de 2025)</p>
+      </div>
+      <div class="viz-tabs" role="tablist" aria-label="Filtrar Gráfico 1">
+        <button class="viz-tab active" onclick="updateChart1('todos', this)">Todos</button>
+        <button class="viz-tab" onclick="updateChart1('mujeres', this)">Foco Mujeres</button>
+        <button class="viz-tab" onclick="updateChart1('hombres', this)">Foco Hombres</button>
+      </div>
+    </div>
+    <div class="canvas-wrapper">
+      <canvas id="chart1"></canvas>
+    </div>
+    <div class="viz-insight" id="insight1">
+      <strong>Lectura clave:</strong> Aunque la informalidad total de Barranquilla A.M. (54,4 %) es 0,6 puntos menor que la nacional (55,0 %), en las mujeres supera el promedio del país en <strong>+3,3 puntos porcentuales</strong>.
+    </div>
+    <div class="viz-footer">
+      <span>Fuente: DANE (GEIH) y Fundesarrollo · Pase el cursor sobre las barras para ver brechas.</span>
+      <span>n = 45 indicadores consolidados</span>
+    </div>
+  </figure>
+
+  <!-- HALLAZGO 2 -->
+  <h2>Mujeres mayores: más brechas, menos pensión y décadas en la calle</h2>
+
+  <figure class="foto-editorial">
+    <img src="foto-3.jpg" alt="Luís Alfredo Quiñonez reparando un reloj con herramientas en su puesto del mercado de Barranquilla">
+    <figcaption><strong>Luís Alfredo Quiñonez (71 años)</strong> trabaja con herramientas de precisión en su puesto del mercado de Barranquilla, tras 14 años en el sector salud y décadas de oficio. Foto: cortesía del reportaje.</figcaption>
+  </figure>
+  <p>Si se cruzan los datos por sexo, el panorama se vuelve aún más exigente para las mujeres. En Barranquilla y su área metropolitana (julio–septiembre de 2025), la informalidad femenina llegó al 54,9 % frente al 54,1 % de los hombres, el desempleo femenino alcanzó el 12,4 % frente al 7,5 % masculino —una brecha de 4,9 puntos porcentuales— y la ocupación femenina se quedó en el 47,0 % frente al 70,5 % de los hombres, una diferencia de 23,5 puntos porcentuales.</p>
+
+  <!-- GRÁFICO 2 INTERACTIVO -->
+  <figure class="viz-card" id="card-g2">
+    <div class="viz-header">
+      <div>
+        <div class="viz-kicker">Visualización 02 · Desigualdad de género</div>
+        <h3 class="viz-title">Brechas laborales y pensionales entre hombres y mujeres</h3>
+        <p class="viz-subtitle">Indicadores del mercado laboral (2025) y cobertura en edad de retiro (2020) en Barranquilla A.M.</p>
+      </div>
+      <div class="viz-tabs" role="tablist" aria-label="Vista Gráfico 2">
+        <button class="viz-tab active" onclick="updateChart2('barras', this)">Comparativo</button>
+        <button class="viz-tab" onclick="updateChart2('radar', this)">Perfil Radar</button>
+      </div>
+    </div>
+    <div class="canvas-wrapper">
+      <canvas id="chart2"></canvas>
+    </div>
+    <div class="viz-insight" id="insight2">
+      <strong>Doble desventaja:</strong> En Barranquilla A.M., las mujeres registran <strong>23,5 puntos menos</strong> de ocupación, <strong>+4,9 puntos</strong> más de desempleo y un <strong>80,6 %</strong> sin pensión al llegar a la edad de retiro.
+    </div>
+    <div class="viz-footer">
+      <span>Fuente: DANE (GEIH, jul–sep 2025 y Nota Estadística Personas Mayores, 2020) y Fundesarrollo.</span>
+      <span>Interactivo: cambie entre barras y radar</span>
+    </div>
+  </figure>
+
+  <p>Esa desventaja pesa más cuando se mira la demografía de la vejez: en 2021, Colombia contaba con 7.107.914 personas de 60 años y más (el 13,9 % de la población), de las cuales el 55,1 % eran mujeres y el 77,3 % vivía en cabeceras municipales. Además, la participación laboral de los adultos mayores pasó del 37,8 % en 2019 al 33,0 % en 2020 (-4,8 puntos), y los datos sobre 2020 evidenciaron que el 76,5 % de quienes estaban en edad de pensión en Barranquilla A.M. no tenía pensión (68,7 % en hombres y 80,6 % en mujeres), mientras entre los ocupados de 60 años y más a nivel nacional el 74,0 % de los hombres y el 75,5 % de las mujeres no cotizaban.</p>
+
+  <p>En las calles de Barranquilla, estos porcentajes tienen nombre propio. Juana Martínez Cañate, de 62 años, llegó desde Arroyo Hondo, Bolívar, y acumula cerca de 20 años en la informalidad en la ciudad. En La Magola y sus alrededores vende bebidas cada jornada: sin pensión ni salario fijo, ni siquiera una cirugía que exigía tres meses de reposo la detuvo por completo, pues regresó a vender sentada en una silla para no dejar de producir mientras sanaba.</p>
+
+  <figure class="foto-editorial">
+    <img src="foto-5.jpg" alt="Juana Martínez Cañate junto a su nevera y bebidas en las calles de Barranquilla">
+    <figcaption><strong>Juana Martínez Cañate (62 años)</strong> continúa su jornada de venta de bebidas en Barranquilla, sumando cerca de dos décadas en la economía informal. Foto: cortesía del reportaje.</figcaption>
+  </figure>
+
+  <p>Blanca Llanzo Pérez, de 78 años, nació en El Difícil, Magdalena, creció en Valledupar y llegó a Barranquilla en 1980. Trabaja desde los 14 años y suma 48 años en la venta informal en el centro de la ciudad, tras haber laborado desde los años ochenta hasta finales de los noventa como mensajera en agencias de viaje cerca de ese mismo sector. Sin pensión, recibe un subsidio distrital de 160.000 pesos cada dos meses, cuenta con el respaldo de sus hijas para alimentación y servicios en la casa propia que comparte con dos de ellas en Carrizal y completa su sustento con lo que vende a diario.</p>
+
+  <!-- CITA -->
+  <blockquote>
+    “Una mujer vanidosa que le gusta comprarse sus cositas para verse linda.”
+    <cite>Blanca Llanzo Pérez, 78 años, vendedora en el centro de Barranquilla desde hace 48 años</cite>
+  </blockquote>
+
+  <figure class="foto-editorial">
+    <img src="foto-4.jpg" alt="Blanca Llanzo Pérez sentada junto a su puesto de dulces y productos en el centro de Barranquilla">
+    <figcaption><strong>Blanca Llanzo Pérez (78 años)</strong> junto a su puesto en el centro de Barranquilla, donde acumula 48 años en la venta informal. Foto: cortesía del reportaje.</figcaption>
+  </figure>
+
+  <!-- HALLAZGO 3 -->
+  <h2>El comercio y los servicios como refugio cotidiano</h2>
+  <p>No es casualidad que las calles, los mercados y los puestos de comida concentren tantas historias. Entre enero y septiembre de 2025, en Barranquilla y su área metropolitana, comercio y reparación de vehículos (+8.100 puestos netos) y alojamiento y servicios de comida (+7.300) lideraron la generación neta de empleo, mientras sectores como explotación de minas y canteras registraron una caída del -70,3 % en ocupados y el Atlántico acumuló 2.091 millones de dólares CIF en importaciones entre enero y agosto de 2025 (frente a 42.054 millones a nivel nacional).</p>
+
+  <p>En paralelo, a nivel nacional entre los ocupados de 60 años y más en 2020, el comercio y reparación de vehículos concentró el 19,3 % y el alojamiento y servicios de comida el 6,9 %.</p>
+
+  <!-- GRÁFICO 3 INTERACTIVO -->
+  <figure class="viz-card" id="card-g3">
+    <div class="viz-header">
+      <div>
+        <div class="viz-kicker">Visualización 03 · Vejez y sectores refugio</div>
+        <h3 class="viz-title">Adultos mayores (60+): participación laboral y ramas clave</h3>
+        <p class="viz-subtitle">Evolución de la participación (2019–2020) y peso de comercio y comidas entre ocupados mayores (2020)</p>
+      </div>
+      <div class="viz-tabs" role="tablist" aria-label="Vista Gráfico 3">
+        <button class="viz-tab active" onclick="updateChart3('general', this)">Indicadores 60+</button>
+        <button class="viz-tab" onclick="updateChart3('dona', this)">Peso en Ocupados</button>
+      </div>
+    </div>
+    <div class="canvas-wrapper">
+      <canvas id="chart3"></canvas>
+    </div>
+    <div class="viz-insight" id="insight3">
+      <strong>Refugio comercial:</strong> Más de <strong>1 de cada 4 ocupados (26,2 %)</strong> de 60 años y más en el país trabaja en comercio y reparación de vehículos (19,3 %) o en alojamiento y comidas (6,9 %).
+    </div>
+    <div class="viz-footer">
+      <span>Fuente: DANE y Fundación Saldarriaga Concha (Nota Estadística Personas Mayores en Colombia).</span>
+      <span>Interactivo: explore barras o distribución</span>
+    </div>
+  </figure>
+
+  <p>Al final, detrás de cada cifra hay una vida que no se rindió. Luís Alfredo ajusta un reloj o un celular, Luís Enrique sirve un tinto antes de que aclare, Juana sostiene su nevera con una sonrisa firme y Blanca acomoda su puesto con la elegancia de quien ha hecho del esfuerzo una costumbre. Sus historias nos recuerdan que una ciudad que crece y se mueve no puede medir su progreso sólo en tasas de empleo o en balances macroeconómicos: también se mide en la dignidad de quienes, después de toda una vida de trabajo, merecen que los años traigan descanso y no una esquina más donde rebuscarse el pan.</p>
+
+  <!-- CÓMO HICIMOS ESTA NOTA -->
+  <section class="metodo">
+    <h2>Cómo hicimos esta nota</h2>
+    <p><strong>Los datos.</strong> Se consolidó una base de 45 registros provenientes de la Gran Encuesta Integrada de Hogares (GEIH — DANE), los reportes de coyuntura laboral de Fundesarrollo (cortes enero–septiembre y julio–septiembre de 2025, además de abril–junio de 2026) y la Nota Estadística <em>Personas mayores en Colombia</em> del DANE y la Fundación Saldarriaga Concha (cortes 2019–2021).</p>
+    <p><strong>Los cálculos.</strong> Se calcularon brechas territoriales (Barranquilla A.M. frente a Total nacional), brechas de género (mujeres frente a hombres en informalidad, ocupación y desempleo) y el saldo bruto de flujos de empleo (40.800 puestos creados menos 18.500 puestos destruidos = +22.300 puestos).</p>
+    <p><strong>Los límites.</strong> Las estadísticas oficiales públicas más recientes de Barranquilla A.M. (2025–2026) no desagregan la informalidad exclusiva del grupo de 60 años y más, mientras que los datos específicos de vejez y cobertura pensional corresponden a los cortes de 2019–2021. Por ello, los bloques temporales se presentan diferenciados y se complementan con reportería directa en el mercado y el centro de Barranquilla.</p>
+    <p><strong>Descargue los datos:</strong> <a href="Base Limpia Periodistica_Entrega_Final.xlsx">Base Limpia Periodistica_Entrega_Final.xlsx</a></p>
+  </section>
+
+</article>
+
+<!-- ============ PIE DE PÁGINA ============ -->
+<footer>
+  Nota elaborada para el módulo Periodismo de Precisión y visualización de datos · Barranquilla, 2026.
+</footer>
+
+<script>
+  Chart.register(ChartDataLabels);
+
+  const fontUI = "'Plus Jakarta Sans', sans-serif";
+  const paleta = {
+    terracota: "#e08a7e",
+    terracotaBorde: "#c96e62",
+    terracotaSuave: "rgba(224, 138, 126, 0.25)",
+    salvia: "#8ab0a2",
+    salviaBorde: "#6e9687",
+    salviaSuave: "rgba(138, 176, 162, 0.25)",
+    lavanda: "#a99ec9",
+    lavandaBorde: "#8c80b0",
+    lavandaSuave: "rgba(169, 158, 201, 0.28)",
+    arena: "#dfb98a",
+    arenaBorde: "#c49b68",
+    cielo: "#8cb2cf",
+    cieloBorde: "#6d95b5",
+    grisSuave: "#e8e3dc"
+  };
+
+  const tooltipConfig = {
+    backgroundColor: "#262322",
+    titleFont: { family: fontUI, size: 13, weight: "700" },
+    bodyFont: { family: fontUI, size: 13 },
+    padding: 12,
+    cornerRadius: 10,
+    displayColors: true
+  };
+
+  function activarTab(btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll(".viz-tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  /* =========================================================
+     GRÁFICO 1: Informalidad Barranquilla A.M. vs Nacional
+     ========================================================= */
+  const ctx1 = document.getElementById("chart1").getContext("2d");
+  const dataG1 = {
+    todos: {
+      labels: ["Total general", "Hombres", "Mujeres"],
+      baq: [54.4, 54.1, 54.9],
+      nac: [55.0, 57.5, 51.6],
+      insight: "<strong>Lectura clave:</strong> Aunque la informalidad total de Barranquilla A.M. (54,4 %) es 0,6 puntos menor que la nacional (55,0 %), en las mujeres supera el promedio del país en <strong>+3,3 puntos porcentuales</strong>."
+    },
+    mujeres: {
+      labels: ["Mujeres (Jul–Sep 2025)"],
+      baq: [54.9],
+      nac: [51.6],
+      insight: "<strong>Foco Mujeres:</strong> En Barranquilla A.M., el <strong>54,9 %</strong> de las mujeres ocupadas trabaja en la informalidad, superando en <strong>+3,3 puntos</strong> el registro femenino nacional (51,6 %)."
+    },
+    hombres: {
+      labels: ["Hombres (Jul–Sep 2025)"],
+      baq: [54.1],
+      nac: [57.5],
+      insight: "<strong>Foco Hombres:</strong> La informalidad masculina en Barranquilla A.M. (<strong>54,1 %</strong>) es <strong>3,4 puntos inferior</strong> a la tasa nacional de los hombres (57,5 %)."
+    }
+  };
+
+  let chart1 = new Chart(ctx1, {
+    type: "bar",
+    data: {
+      labels: dataG1.todos.labels,
+      datasets: [
+        {
+          label: "Barranquilla A.M.",
+          data: dataG1.todos.baq,
+          backgroundColor: paleta.terracota,
+          borderColor: paleta.terracotaBorde,
+          borderWidth: 1.5,
+          borderRadius: 10,
+          barPercentage: 0.72,
+          categoryPercentage: 0.62
+        },
+        {
+          label: "Total Nacional",
+          data: dataG1.todos.nac,
+          backgroundColor: paleta.salvia,
+          borderColor: paleta.salviaBorde,
+          borderWidth: 1.5,
+          borderRadius: 10,
+          barPercentage: 0.72,
+          categoryPercentage: 0.62
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 750, easing: "easeOutQuart" },
+      layout: { padding: { top: 24 } },
+      plugins: {
+        legend: {
+          position: "top",
+          align: "end",
+          labels: { font: { family: fontUI, size: 12.5, weight: "600" }, usePointStyle: true, pointStyle: "circle", padding: 16 }
+        },
+        tooltip: {
+          ...tooltipConfig,
+          callbacks: {
+            label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1).replace(".", ",")} %`
+          }
+        },
+        datalabels: {
+          anchor: "end",
+          align: "end",
+          offset: 3,
+          color: "#262322",
+          font: { family: fontUI, size: 12, weight: "700" },
+          formatter: val => val.toFixed(1).replace(".", ",") + " %"
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { font: { family: fontUI, size: 13, weight: "600" }, color: "#262322" }
+        },
+        y: {
+          beginAtZero: true,
+          max: 68,
+          grid: { color: "#efeae3", borderDash: [4, 4] },
+          ticks: {
+            font: { family: fontUI, size: 11.5 },
+            color: "#5f5a57",
+            callback: v => v + " %"
+          }
+        }
+      }
+    }
+  });
+
+  function updateChart1(filtro, btn) {
+    activarTab(btn);
+    const cfg = dataG1[filtro];
+    chart1.data.labels = cfg.labels;
+    chart1.data.datasets[0].data = cfg.baq;
+    chart1.data.datasets[1].data = cfg.nac;
+    chart1.update();
+    document.getElementById("insight1").innerHTML = cfg.insight;
+  }
+
+  /* =========================================================
+     GRÁFICO 2: Brechas por sexo en Barranquilla A.M.
+     ========================================================= */
+  const ctx2 = document.getElementById("chart2").getContext("2d");
+  const labelsG2 = ["Informalidad (2025)", "Ocupación (2025)", "Desempleo (2025)", "Sin pensión 60+ (2020)"];
+  const hombresG2 = [54.1, 70.5, 7.5, 68.7];
+  const mujeresG2 = [54.9, 47.0, 12.4, 80.6];
+
+  let chart2;
+  function renderChart2(tipo) {
+    if (chart2) chart2.destroy();
+    const isRadar = tipo === "radar";
+    chart2 = new Chart(ctx2, {
+      type: isRadar ? "radar" : "bar",
+      data: {
+        labels: labelsG2,
+        datasets: [
+          {
+            label: "Hombres",
+            data: hombresG2,
+            backgroundColor: isRadar ? paleta.cieloBorde + "33" : paleta.cielo,
+            borderColor: paleta.cieloBorde,
+            borderWidth: 2,
+            borderRadius: isRadar ? 0 : 10,
+            pointBackgroundColor: paleta.cieloBorde,
+            pointRadius: isRadar ? 5 : 0
+          },
+          {
+            label: "Mujeres",
+            data: mujeresG2,
+            backgroundColor: isRadar ? paleta.lavandaBorde + "40" : paleta.lavanda,
+            borderColor: paleta.lavandaBorde,
+            borderWidth: 2,
+            borderRadius: isRadar ? 0 : 10,
+            pointBackgroundColor: paleta.lavandaBorde,
+            pointRadius: isRadar ? 5 : 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 750, easing: "easeOutQuart" },
+        layout: { padding: { top: isRadar ? 10 : 24 } },
+        plugins: {
+          legend: {
+            position: "top",
+            align: "end",
+            labels: { font: { family: fontUI, size: 12.5, weight: "600" }, usePointStyle: true, pointStyle: "circle", padding: 16 }
+          },
+          tooltip: {
+            ...tooltipConfig,
+            callbacks: {
+              label: ctx => {
+                const v = isRadar ? ctx.parsed.r : ctx.parsed.y;
+                return ` ${ctx.dataset.label}: ${v.toFixed(1).replace(".", ",")} %`;
+              }
+            }
+          },
+          datalabels: {
+            display: !isRadar,
+            anchor: "end",
+            align: "end",
+            offset: 3,
+            color: "#262322",
+            font: { family: fontUI, size: 11.5, weight: "700" },
+            formatter: val => val.toFixed(1).replace(".", ",") + " %"
+          }
+        },
+        scales: isRadar ? {
+          r: {
+            beginAtZero: true,
+            max: 90,
+            ticks: { stepSize: 30, backdropColor: "transparent", font: { family: fontUI, size: 10.5 }, callback: v => v + "%" },
+            pointLabels: { font: { family: fontUI, size: 12, weight: "600" }, color: "#262322" },
+            grid: { color: "#e7dfd5" },
+            angleLines: { color: "#e7dfd5" }
+          }
+        } : {
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: fontUI, size: 12, weight: "600" }, color: "#262322" }
+          },
+          y: {
+            beginAtZero: true,
+            max: 95,
+            grid: { color: "#efeae3", borderDash: [4, 4] },
+            ticks: { font: { family: fontUI, size: 11.5 }, color: "#5f5a57", callback: v => v + " %" }
+          }
+        }
+      }
+    });
+  }
+
+  renderChart2("barras");
+
+  function updateChart2(tipo, btn) {
+    activarTab(btn);
+    renderChart2(tipo);
+    document.getElementById("insight2").innerHTML = tipo === "radar"
+      ? "<strong>Vista Radar:</strong> El polígono lila evidencia cómo las mujeres enfrentan simultáneamente mayor desempleo (12,4 %), menor ocupación (47,0 %) y mayor desprotección pensional (80,6 %)."
+      : "<strong>Doble desventaja:</strong> En Barranquilla A.M., las mujeres registran <strong>23,5 puntos menos</strong> de ocupación, <strong>+4,9 puntos</strong> más de desempleo y un <strong>80,6 %</strong> sin pensión al llegar a la edad de retiro.";
+  }
+
+  /* =========================================================
+     GRÁFICO 3: Adultos mayores 60+ (Participación y Sectores)
+     ========================================================= */
+  const ctx3 = document.getElementById("chart3").getContext("2d");
+  let chart3;
+
+  function renderChart3(vista) {
+    if (chart3) chart3.destroy();
+    const isDona = vista === "dona";
+
+    chart3 = new Chart(ctx3, {
+      type: isDona ? "doughnut" : "bar",
+      data: isDona ? {
+        labels: [
+          "Comercio y reparación de vehículos (19,3 %)",
+          "Alojamiento y servicios de comida (6,9 %)",
+          "Otras ramas de actividad (73,8 %)"
+        ],
+        datasets: [{
+          data: [19.3, 6.9, 73.8],
+          backgroundColor: [paleta.arena, paleta.terracota, paleta.grisSuave],
+          borderColor: "#ffffff",
+          borderWidth: 3,
+          hoverOffset: 8
+        }]
+      } : {
+        labels: [
+          "Participación laboral (2019)",
+          "Participación laboral (2020)",
+          "Comercio y vehículos (2020)",
+          "Alojamiento y comidas (2020)"
+        ],
+        datasets: [{
+          label: "Porcentaje (%)",
+          data: [37.8, 33.0, 19.3, 6.9],
+          backgroundColor: [paleta.salvia, paleta.terracota, paleta.arena, paleta.lavanda],
+          borderColor: [paleta.salviaBorde, paleta.terracotaBorde, paleta.arenaBorde, paleta.lavandaBorde],
+          borderWidth: 1.5,
+          borderRadius: 10,
+          barPercentage: 0.56
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: isDona ? "62%" : undefined,
+        animation: { duration: 750, easing: "easeOutQuart" },
+        layout: { padding: { top: isDona ? 10 : 24 } },
+        plugins: {
+          legend: {
+            display: isDona,
+            position: "right",
+            labels: { font: { family: fontUI, size: 12.5, weight: "600" }, usePointStyle: true, pointStyle: "circle", padding: 14 }
+          },
+          tooltip: {
+            ...tooltipConfig,
+            callbacks: {
+              label: ctx => {
+                const v = isDona ? ctx.parsed : ctx.parsed.y;
+                return ` ${ctx.label}: ${v.toFixed(1).replace(".", ",")} %`;
+              }
+            }
+          },
+          datalabels: {
+            anchor: isDona ? "center" : "end",
+            align: isDona ? "center" : "end",
+            offset: isDona ? 0 : 3,
+            color: "#262322",
+            font: { family: fontUI, size: 12, weight: "700" },
+            formatter: val => val.toFixed(1).replace(".", ",") + " %"
+          }
+        },
+        scales: isDona ? {} : {
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: fontUI, size: 12, weight: "600" }, color: "#262322" }
+          },
+          y: {
+            beginAtZero: true,
+            max: 46,
+            grid: { color: "#efeae3", borderDash: [4, 4] },
+            ticks: { font: { family: fontUI, size: 11.5 }, color: "#5f5a57", callback: v => v + " %" }
+          }
+        }
+      }
+    });
+  }
+
+  renderChart3("general");
+
+  function updateChart3(vista, btn) {
+    activarTab(btn);
+    renderChart3(vista);
+    document.getElementById("insight3").innerHTML = vista === "dona"
+      ? "<strong>Concentración sectorial:</strong> Entre los ocupados de 60 años y más en Colombia (2020), el <strong>26,2 %</strong> se concentra en apenas dos sectores de alta informalidad: comercio y comidas."
+      : "<strong>Refugio comercial:</strong> La participación laboral de adultos mayores cayó <strong>4,8 puntos</strong> entre 2019 y 2020 (37,8 % a 33,0 %), y comercio y comidas absorben el <strong>26,2 %</strong> de quienes trabajan.";
+  }
+</script>
+</body>
+</html>
