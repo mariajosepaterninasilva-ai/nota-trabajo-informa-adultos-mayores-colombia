@@ -331,6 +331,49 @@
     gap: 6px;
   }
 
+
+  /* Marcos fotográficos editoriales en tonos pastel */
+  .foto-editorial {
+    margin: 30px 0;
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    padding: 12px 12px 16px;
+    box-shadow: 0 10px 28px rgba(38, 35, 34, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .foto-editorial:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(38, 35, 34, 0.08);
+  }
+
+  .foto-editorial img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    margin: 0 auto;
+    background-color: var(--bg-crema);
+    border-radius: 12px;
+    border: 1px solid #efe9e0;
+  }
+
+  .foto-editorial figcaption {
+    margin-top: 11px;
+    padding: 0 6px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--tinta-suave);
+  }
+
+  .foto-editorial figcaption strong {
+    color: var(--terracota-profundo);
+    font-weight: 700;
+  }
+
   /* Cita destacada */
   blockquote {
     margin: 2.3em 0;
@@ -406,8 +449,13 @@
 <header>
   <div class="contenedor">
     <span class="seccion">Mercado Laboral · Vejez</span>
-    <h1>La vida no se jubila, cuando los años no traen descanso</h1>
+    <h1>La vida no se jubila; cuando los años no traen descanso</h1>
     <p class="bajada">En Barranquilla y su área metropolitana, donde la informalidad alcanzó el 54,4 % entre julio y septiembre de 2025 y el 76,5 % de quienes estaban en edad de retiro en 2020 no tenía pensión, cuatro historias muestran qué ocurrió antes de llegar a trabajar en la calle.</p>
+
+  <figure class="foto-editorial">
+    <img src="WhatsApp Image 2026-11-30 at 08.47.29.jpeg" alt="Luís Enrique González empujando su carrito rojo con termos en Barranquilla">
+    <figcaption><strong>Luís Enrique González (73 años)</strong> comienza su jornada en la calle con su carrito y termos, tras años de trabajo y con su pensión en trámite. Foto: cortesía del reportaje.</figcaption>
+  </figure>
     <div class="firma">
       <div class="avatar-iniciales">MJ</div>
       <div>
@@ -424,6 +472,11 @@
   <p>A las 4:30 de la mañana, cuando la brisa aún acaricia la carrera 43 con calle 45 y las puertas metálicas del Centro de Barranquilla siguen dormidas, Luís Enrique González ya tiene listo su carrito con termos de tinto. A pocos kilómetros, en los pasillos del mercado y en las calles del Centro, otras manos mayores se preparan para el mismo pulso diario: acomodan botellas y bebidas frías, ordenan dulces y accesorios o sacan pinzas y destornilladores de precisión. En Barranquilla y su área metropolitana, la vejez rara vez llega con el descanso prometido; muchas veces llega con un puesto en la calle y la urgencia de hacer rendir el día.</p>
 
   <p>La fotografía estadística de la ciudad explica por qué ese rebusque cotidiano se vuelve tan frecuente. Entre julio y septiembre de 2025, la tasa de informalidad laboral en Barranquilla y su área metropolitana alcanzó el 54,4 %, apenas 0,6 puntos porcentuales por debajo del 55,0 % del total nacional, mientras que el desempleo trepó al 9,6 % —1,1 puntos por encima del 8,5 % nacional— y la ocupación se ubicó en el 58,2 % frente al 58,7 % del país.</p>
+
+  <figure class="foto-editorial">
+    <img src="WhatsApp Image 2026-11-30 at 09.01.31.jpeg" alt="Luís Enrique González detrás de los termos en su puesto de trabajo en Barranquilla">
+    <figcaption>Entre termos y jornadas extensas en Barranquilla, el rebusque diario sostiene el ingreso cotidiano frente a las cifras de informalidad local. Foto: cortesía del reportaje.</figcaption>
+  </figure>
 
   <p>Con 933.000 ocupados promedio entre enero y septiembre de 2025 y 100.000 personas desocupadas, el mercado laboral local muestra un movimiento constante que no siempre ofrece estabilidad. Solo en ese trimestre de 2025 se crearon 40.800 puestos de trabajo, pero también se destruyeron 18.500: un saldo bruto de +22.300 plazas (en sintonía con la variación interanual de +22.000 ocupados o +2,4 %) que deja al descubierto una alta rotación donde entrar y salir del empleo es la regla. En la medición de abril a junio de 2026, la informalidad metropolitana se situó en el 49,5 %, todavía 7,6 puntos porcentuales por encima del promedio de las 23 ciudades y áreas metropolitanas (41,9 %).</p>
 
@@ -479,6 +532,11 @@
 
   <!-- HALLAZGO 2 -->
   <h2>Mujeres mayores: más brechas, menos pensión y décadas en la calle</h2>
+
+  <figure class="foto-editorial">
+    <img src="WhatsApp Image 2026-11-30 at 08.43.42.jpeg" alt="Luís Alfredo Quiñonez reparando un reloj con herramientas en su puesto del mercado de Barranquilla">
+    <figcaption><strong>Luís Alfredo Quiñonez (71 años)</strong> trabaja con herramientas de precisión en su puesto del mercado de Barranquilla, tras 14 años en el sector salud y décadas de oficio. Foto: cortesía del reportaje.</figcaption>
+  </figure>
   <p>Si se cruzan los datos por sexo, el panorama se vuelve aún más exigente para las mujeres. En Barranquilla y su área metropolitana (julio–septiembre de 2025), la informalidad femenina llegó al 54,9 % frente al 54,1 % de los hombres, el desempleo femenino alcanzó el 12,4 % frente al 7,5 % masculino —una brecha de 4,9 puntos porcentuales— y la ocupación femenina se quedó en el 47,0 % frente al 70,5 % de los hombres, una diferencia de 23,5 puntos porcentuales.</p>
 
   <!-- GRÁFICO 2 INTERACTIVO -->
@@ -510,6 +568,11 @@
 
   <p>En las calles de Barranquilla, estos porcentajes tienen nombre propio. Juana Martínez Cañate, de 62 años, llegó desde Arroyo Hondo, Bolívar, y acumula cerca de 20 años en la informalidad en la ciudad. En La Magola y sus alrededores vende bebidas cada jornada: sin pensión ni salario fijo, ni siquiera una cirugía que exigía tres meses de reposo la detuvo por completo, pues regresó a vender sentada en una silla para no dejar de producir mientras sanaba.</p>
 
+  <figure class="foto-editorial">
+    <img src="WhatsApp Image 2026-11-30 at 08.43.42 (1).jpeg" alt="Juana Martínez Cañate junto a su nevera y bebidas en las calles de Barranquilla">
+    <figcaption><strong>Juana Martínez Cañate (62 años)</strong> continúa su jornada de venta de bebidas en Barranquilla, sumando cerca de dos décadas en la economía informal. Foto: cortesía del reportaje.</figcaption>
+  </figure>
+
   <p>Blanca Llanzo Pérez, de 78 años, nació en El Difícil, Magdalena, creció en Valledupar y llegó a Barranquilla en 1980. Trabaja desde los 14 años y suma 48 años en la venta informal en el centro de la ciudad, tras haber laborado desde los años ochenta hasta finales de los noventa como mensajera en agencias de viaje cerca de ese mismo sector. Sin pensión, recibe un subsidio distrital de 160.000 pesos cada dos meses, cuenta con el respaldo de sus hijas para alimentación y servicios en la casa propia que comparte con dos de ellas en Carrizal y completa su sustento con lo que vende a diario.</p>
 
   <!-- CITA -->
@@ -517,6 +580,11 @@
     “Una mujer vanidosa que le gusta comprarse sus cositas para verse linda.”
     <cite>Blanca Llanzo Pérez, 78 años, vendedora en el centro de Barranquilla desde hace 48 años</cite>
   </blockquote>
+
+  <figure class="foto-editorial">
+    <img src="WhatsApp Image 2026-11-30 at 08.43.43.jpeg" alt="Blanca Llanzo Pérez sentada junto a su puesto de dulces y productos en el centro de Barranquilla">
+    <figcaption><strong>Blanca Llanzo Pérez (78 años)</strong> junto a su puesto en el centro de Barranquilla, donde acumula 48 años en la venta informal. Foto: cortesía del reportaje.</figcaption>
+  </figure>
 
   <!-- HALLAZGO 3 -->
   <h2>El comercio y los servicios como refugio cotidiano</h2>
